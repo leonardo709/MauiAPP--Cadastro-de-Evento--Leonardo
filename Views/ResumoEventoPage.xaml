@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiCadastroEventos.Views.ResumoEventoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Resumo do Evento">
+
+    <ScrollView>
+        <Grid>
+            <VerticalStackLayout
+                Padding="{OnIdiom Phone='16', Desktop='24'}"
+                Spacing="{OnIdiom Phone='10', Desktop='12'}"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="420">
+
+            <Label FontAttributes="Bold" FontSize="{OnIdiom Phone='20', Desktop='22'}" Text="Resumo do Evento" />
+            <Label FontSize="{OnIdiom Phone='12', Desktop='13'}" Text="Confira os dados cadastrados e os cálculos realizados." TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+
+            <Frame Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label FontAttributes="Bold" Text="{Binding NomeEvento}" />
+                    <Label Text="{Binding LocalEvento, StringFormat='Local: {0}'}" />
+                    <Label Text="{Binding NumeroParticipantes, StringFormat='Participantes: {0}'}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label FontAttributes="Bold" Text="Datas" />
+                    <Label Text="{Binding DataInicio, StringFormat='Início: {0:dd/MM/yyyy}'}" />
+                    <Label Text="{Binding DataTermino, StringFormat='Término: {0:dd/MM/yyyy}'}" />
+                    <Label Text="{Binding DuracaoFormatada, StringFormat='Duração: {0}'}" />
+                    <Label Text="{Binding Duracao, StringFormat='Intervalo (TimeSpan): {0:c}'}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label FontAttributes="Bold" Text="Custos" />
+                    <Label Text="{Binding CustoPorParticipante, StringFormat='Custo por participante: {0:C}'}" />
+                    <Label FontAttributes="Bold" Text="{Binding CustoTotal, StringFormat='Custo total do evento: {0:C}'}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Clicked="OnVoltarClicked" Text="Voltar ao cadastro" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>
